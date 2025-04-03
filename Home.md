@@ -12,14 +12,13 @@
 2. Ingest and organise this data onto a data lake storage (ADLSg2 for instance). 
 3. Employ a transfer learning approach by using a pre-trained CNN model such as ResNet50 to train a CNN on the curated dataset using Azure ML to reliably identify and classify rice leaf diseases. 
 4. Experiment, evaluate and iterate over the process to fine-tune the performance of the model. 
-5. Deploy the model using a managed instance (a custom-defined instance would be the next step) to process real-time requests accessible via REST API.
 
 
 ***
 
 
 **Execution:**
-1. Ingested 3 datasets from Kaggle using Azure Databricks. The data was streamed into VM's memory and saved in ADLSg2. A 4th dataset was excluded because the size of the dataset was too high to ingest via streaming with the limitations of the free trial subscription (both Azure and Databricks).
+1. Ingested 3 datasets from Kaggle using Azure Databricks. The data was streamed to a temp directory within Databricks managed storage account and moved to a landing container in ADLSg2. A 4th dataset was excluded because the size of the dataset was too high to ingest via streaming with the limitations of the free trial subscription (both Azure and Databricks).
 2. The raw data, which was stored as 3 separate directories (1 for each dataset) contained sub-directories, each representing one class of disease. ADF was used to merge all of this data to obtain a single dataset with distinct classes of diseases, represented by their respective directories inside a staging container.
 3. The images were then processed for training within Databricks, which primarily involved cropping the images. 
 4. EfficientnetB0 (instead of Resnet50) was used to employ the trasfer learning approach due to limited compute resources available for training in the free trial.
@@ -69,4 +68,4 @@ The result
 
 2. The size of the dataset used is relatively small. I had to discard a dataset I originally intended to use for this project due to compute limitations. Perhaps, there're ways to circumvent the compute limitations for ingesting a larger dataset (at least an order of magnitude larger than the largest dataset I've used), but I haven't fully explored this aspect. Having a larger dataset introduces diversity to the image sources and thereby the robustness of the model.
 
-3. This model has not been deployed, for instance to an online endpoint, as a result I can't verify the accuracy of the model manually. I'd like to explore this domain in the future once my understanding of the underlying concepts and familiarity with the upstream tools is more solidified.  
+3. This model has not been deployed, for instance to an online endpoint, as a result I couldn't verify the accuracy of the model manually. I'd like to explore this domain in the future once my understanding of the underlying concepts and familiarity with the upstream tools is more solidified.  
